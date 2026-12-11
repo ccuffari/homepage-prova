@@ -1,0 +1,24 @@
+name: Deploy test
+
+on:
+  push:
+    branches: [test]
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy su Firebase Hosting (canale test)
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: test
+          projectId: ${{ secrets.FIREBASE_PROJECT_ID }}
