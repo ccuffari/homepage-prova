@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Homepage di prova: HTML, CSS e JavaScript con best practice, deploy su Firebase Hosting via GitHub Actions." />
+  <title>Homepage di prova — Muse × GitHub</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Navigazione principale">
+      <a class="nav__brand" href="/">Homepage di prova</a>
+      <ul class="nav__links">
+        <li><a href="#ambiente">Ambiente</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#contatti">Contatti</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="titolo">
+      <h1 id="titolo">Ciao, questa è una homepage di prova</h1>
+      <p>
+        Scritta con HTML semantico, CSS moderno e JavaScript vanilla,
+        versionata su GitHub con tre branch — <strong>dev</strong>,
+        <strong>test</strong> e <strong>prod</strong> — e pubblicata
+        automaticamente con GitHub Actions.
+      </p>
+      <p>
+        Ambiente attivo: <span id="env-badge" class="badge">…</span>
+      </p>
+      <button id="counter-btn" class="btn" type="button">
+        Cliccami: <span id="counter-value">0</span>
+      </button>
+    </section>
+
+    <section id="ambiente" class="section" aria-labelledby="ambiente-titolo">
+      <h2 id="ambiente-titolo">Come funziona il deploy</h2>
+      <ul>
+        <li><strong>dev</strong> → canale di anteprima Firebase “dev”</li>
+        <li><strong>test</strong> → canale di anteprima Firebase “test”</li>
+        <li><strong>prod</strong> → canale live di Firebase Hosting</li>
+      </ul>
+      <p>Ogni push sul branch attiva il workflow GitHub Actions corrispondente.</p>
+    </section>
+
+    <section id="stack" class="section" aria-labelledby="stack-titolo">
+      <h2 id="stack-titolo">Best practice applicate</h2>
+      <ul>
+        <li>HTML semantico e accessibile (landmark, aria-label, alt text)</li>
+        <li>CSS con custom properties, layout responsive, niente framework</li>
+        <li>JavaScript con <code>defer</code>, moduli separati e nessun inline handler</li>
+        <li>Cache headers e URL puliti configurati in <code>firebase.json</code></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer id="contatti" class="site-footer">
+    <p>Prova tecnica di Cristian — <span id="year"></span></p>
+  </footer>
+</body>
+</html>
